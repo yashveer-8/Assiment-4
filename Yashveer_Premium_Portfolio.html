@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d10">
+<meta name="description" content="Yashveer — Computer Science student, AI/ML enthusiast and developer.">
+<title>Yashveer — Developer Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b0d10;--panel:#12161b;--panel2:#171c22;--ink:#f2f3ef;--muted:#9ba39f;--line:#29312e;--acid:#c8f169;--acid-dark:#9fca3d;--max:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Manrope,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:1.1rem;font-weight:800;letter-spacing:-.06em}.brand span{color:var(--acid)}
+.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{font-size:.82rem;color:#b7bfba;transition:.2s}.navlinks a:hover{color:var(--acid)}
+.nav-cta{border:1px solid #59634d;padding:10px 15px;border-radius:4px;color:var(--acid)!important}
+.menu{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem}
+.hero{min-height:690px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:55px;padding:90px 0 100px;position:relative}
+.hero:before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:2%;top:16%;background:radial-gradient(circle,rgba(200,241,105,.10),transparent 68%);pointer-events:none}
+.kicker,.eyebrow{font:500 .72rem 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--acid)}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:27px}.kicker:before{content:"";width:34px;height:1px;background:var(--acid)}
+h1{font-size:clamp(3.6rem,8vw,7.5rem);line-height:.98;letter-spacing:-.085em;font-weight:800;max-width:780px}
+h1 .outline{color:transparent;-webkit-text-stroke:1px #e8eee5}
+.hero-sub{font-size:clamp(1.05rem,2vw,1.35rem);color:#c3cbc5;margin:30px 0 14px;font-weight:600}
+.hero-copy{max-width:570px;color:var(--muted);font-size:.98rem}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border-radius:4px;font-weight:800;font-size:.82rem;transition:.22s;border:1px solid transparent}
+.btn-primary{background:var(--acid);color:#11150b}.btn-primary:hover{background:#d9ff8c;transform:translateY(-3px)}
+.btn-ghost{border-color:#424b45;color:var(--ink)}.btn-ghost:hover{border-color:var(--acid);color:var(--acid)}
+.hero-side{position:relative;z-index:1;display:flex;justify-content:center}
+.monogram{width:min(340px,75vw);aspect-ratio:1;border:1px solid #495342;background:linear-gradient(145deg,#1b2418,#111613 65%);display:grid;place-items:center;position:relative;box-shadow:22px 22px 0 -10px rgba(200,241,105,.13)}
+.monogram:before,.monogram:after{content:"";position:absolute;background:var(--acid)}
+.monogram:before{width:54px;height:2px;top:-1px;left:30px}.monogram:after{height:54px;width:2px;right:-1px;bottom:30px}
+.monogram strong{font-size:clamp(7rem,17vw,11rem);letter-spacing:-.12em;line-height:1;color:var(--acid);font-weight:800}
+.monogram small{position:absolute;bottom:23px;left:25px;font: .65rem 'DM Mono',monospace;color:#a8b19e;letter-spacing:.13em}
+.side-note{position:absolute;right:-20px;top:15%;writing-mode:vertical-rl;font: .65rem 'DM Mono',monospace;color:#778178;letter-spacing:.18em}
+.meta-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}
+.meta-item{padding:0 26px;border-right:1px solid var(--line)}.meta-item:first-child{padding-left:0}.meta-item:last-child{border:0}
+.meta-item strong{display:block;font-size:.9rem}.meta-item span{font: .65rem 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+section.block{padding:112px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+.section-index{font: .7rem 'DM Mono',monospace;color:var(--acid);letter-spacing:.14em;margin-bottom:12px}
+h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.07em;line-height:1.05}
+.section-desc{max-width:390px;color:var(--muted);font-size:.9rem}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:65px}
+.about-copy{font-size:1.12rem;line-height:1.9;color:#c3cbc5}.about-copy strong{color:var(--ink)}
+.about-note{border-left:1px solid var(--acid);padding:5px 0 5px 25px;color:var(--muted);font-size:.92rem}
+.about-note strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:10px}
+.skill-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}
+.skill-intro{color:var(--muted);max-width:330px}
+.skill-list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.skill{padding:22px 10px 22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
+.skill span:first-child{font-weight:700}.skill span:last-child{font: .68rem 'DM Mono',monospace;color:var(--acid);text-transform:uppercase;align-self:center}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project{background:var(--panel);border:1px solid var(--line);padding:30px;min-height:280px;display:flex;flex-direction:column;transition:.25s;position:relative;overflow:hidden}
+.project:hover{border-color:#829c50;transform:translateY(-4px)}
+.project-top{display:flex;justify-content:space-between;color:var(--acid);font:.68rem 'DM Mono',monospace;letter-spacing:.12em}
+.project h3{font-size:1.65rem;letter-spacing:-.05em;margin:35px 0 10px}
+.project p{color:var(--muted);font-size:.9rem;max-width:440px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:25px}
+.tag{font:.63rem 'DM Mono',monospace;color:#c4cec4;border:1px solid #39423b;padding:6px 9px}
+.project-mark{position:absolute;right:25px;top:65px;font-size:3rem;color:#35412b;opacity:.7}
+.learning{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.learning-card{padding:25px;border:1px solid var(--line);background:var(--panel)}
+.learning-card .num{font: .7rem 'DM Mono',monospace;color:var(--acid)}
+.learning-card h3{margin:22px 0 8px;font-size:1.1rem}.learning-card p{color:var(--muted);font-size:.86rem}
+.contact{background:var(--acid);color:#10140b;padding:75px 0}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.contact .section-index{color:#455c1d}.contact h2{max-width:650px}.contact p{color:#344322;margin-top:15px;max-width:480px}
+.contact .btn{background:#10140b;color:var(--acid);margin-top:25px}.contact .btn:hover{background:#28351b}
+footer{padding:25px 0;color:#7e8981;font:.68rem 'DM Mono',monospace;letter-spacing:.08em}
+.footer-inner{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:85px 0}.hero-side{display:none}.about-grid,.skill-layout{grid-template-columns:1fr;gap:30px}.section-head{display:block}.section-desc{margin-top:18px}.navlinks{gap:16px}.navlinks a{font-size:.75rem}}
+@media(max-width:560px){.container{width:min(100% - 34px,var(--max))}.nav{height:68px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#11161a;padding:20px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none!important}.hero{padding:72px 0}.meta-strip{grid-template-columns:1fr;gap:15px}.meta-item{padding:0;border:0}.block{padding:78px 0!important}.project-grid,.learning{grid-template-columns:1fr}.skill-list{grid-template-columns:1fr}.contact-inner{display:block}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}h1{font-size:clamp(3.5rem,17vw,5.3rem)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home">YASHVEER<span>.</span></a>
+    <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <section class="hero" id="home">
+      <div>
+        <div class="kicker">PORTFOLIO / 2026</div>
+        <h1>Building<br><span class="outline">what's next.</span></h1>
+        <p class="hero-sub">Hi, I'm Yashveer — a Computer Science student & developer.</p>
+        <p class="hero-copy">I explore the intersection of code, design and intelligent technology. I enjoy turning ideas into useful digital experiences and getting better with every build.</p>
+        <div class="actions"><a class="btn btn-primary" href="#projects">EXPLORE MY WORK <span>↗</span></a><a class="btn btn-ghost" href="#about">MORE ABOUT ME</a></div>
+      </div>
+      <div class="hero-side"><div class="monogram"><strong>Y.</strong><small>CS / AI & ML / BUILDER</small></div><div class="side-note">CURIOUS BY DESIGN · BUILT TO LEARN</div></div>
+    </section>
+    <div class="meta-strip">
+      <div class="meta-item"><strong>Computer Science</strong><span>Academic focus</span></div>
+      <div class="meta-item"><strong>AI & Machine Learning</strong><span>Area of interest</span></div>
+      <div class="meta-item"><strong>Web Development</strong><span>Currently building</span></div>
+    </div>
+    <section class="block" id="about">
+      <div class="section-head"><div><div class="section-index">01 / THE PERSON</div><h2>Beyond the<br>semicolon.</h2></div><p class="section-desc">A little context about the person behind the screen — what I study, what I enjoy, and how I approach building things.</p></div>
+      <div class="about-grid">
+        <p class="about-copy">I'm a <strong>B.Tech Computer Science student specialising in AI & Machine Learning.</strong> I like understanding how technology works and using that knowledge to create practical projects. My approach is simple: stay curious, build consistently, learn from mistakes, and keep improving.</p>
+        <div class="about-note"><strong>My current direction</strong>Strengthening programming fundamentals, improving my problem-solving approach, and developing clean, responsive interfaces. I'm especially interested in AI/ML and software that solves real problems.</div>
+      </div>
+    </section>
+    <section class="block" id="skills">
+      <div class="section-head"><div><div class="section-index">02 / TOOLKIT</div><h2>Skills in progress.</h2></div><p class="section-desc">A practical toolkit that I'm developing through coursework, experimentation and personal projects.</p></div>
+      <div class="skill-layout">
+        <p class="skill-intro">I believe skills are built by applying them. These are the technologies and foundations I'm actively learning and practising.</p>
+        <div class="skill-list">
+          <div class="skill"><span>Python</span><span>Learning</span></div>
+          <div class="skill"><span>HTML & CSS</span><span>Building</span></div>
+          <div class="skill"><span>JavaScript</span><span>Exploring</span></div>
+          <div class="skill"><span>Problem Solving</span><span>Practising</span></div>
+          <div class="skill"><span>AI & Machine Learning</span><span>Exploring</span></div>
+          <div class="skill"><span>Git & GitHub</span><span>Learning</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="projects">
+      <div class="section-head"><div><div class="section-index">03 / SELECTED WORK</div><h2>Ideas into builds.</h2></div><p class="section-desc">A selection of learning projects and builds. Each one is a chance to practise, experiment and improve.</p></div>
+      <div class="project-grid">
+        <article class="project"><div class="project-top"><span>PROJECT / 01</span><span>WEB APP</span></div><div class="project-mark">▦</div><h3>SmartStocks</h3><p>An inventory and stock management dashboard concept focused on organising products, tracking stock and presenting useful business information.</p><div class="tags"><span class="tag">PYTHON</span><span class="tag">STREAMLIT</span><span class="tag">DATA</span></div></article>
+        <article class="project"><div class="project-top"><span>PROJECT / 02</span><span>WEB EXPERIENCE</span></div><div class="project-mark">⌂</div><h3>EstateHub</h3><p>A real-estate website concept with property discovery, filters and saved favourites, designed around a clear browsing experience.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JAVASCRIPT</span></div></article>
+        <article class="project"><div class="project-top"><span>PROJECT / 03</span><span>EDUCATIONAL TOOL</span></div><div class="project-mark">⌘</div><h3>DigiLogic Studio</h3><p>A digital logic learning platform concept for exploring number systems, logic gates, combinational circuits and sequential logic.</p><div class="tags"><span class="tag">JAVASCRIPT</span><span class="tag">LOGIC DESIGN</span><span class="tag">UI</span></div></article>
+        <article class="project"><div class="project-top"><span>PROJECT / 04</span><span>PORTFOLIO</span></div><div class="project-mark">↗</div><h3>Personal Portfolio</h3><p>This portfolio: a responsive space to introduce my interests, showcase selected work and document my development journey.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">RESPONSIVE</span></div></article>
+      </div>
+    </section>
+    <section class="block" id="journey">
+      <div class="section-head"><div><div class="section-index">04 / WHAT'S NEXT</div><h2>Always becoming.</h2></div><p class="section-desc">I'm early in my journey, and that's the exciting part. There is always something new to understand, make or improve.</p></div>
+      <div class="learning">
+        <article class="learning-card"><span class="num">FOCUS 01</span><h3>Stronger fundamentals</h3><p>Build confidence in programming, data structures, logic and computational thinking.</p></article>
+        <article class="learning-card"><span class="num">FOCUS 02</span><h3>Build with purpose</h3><p>Turn concepts into useful projects with thoughtful design and reliable functionality.</p></article>
+        <article class="learning-card"><span class="num">FOCUS 03</span><h3>Explore AI & ML</h3><p>Develop a deeper understanding of intelligent systems through learning and experimentation.</p></article>
+      </div>
+    </section>
+  </div>
+  <section class="contact" id="contact">
+    <div class="container contact-inner"><div><div class="section-index">05 / GET IN TOUCH</div><h2>Have an idea?<br>Let's make it real.</h2><p>I'm open to connecting with fellow learners, developers and people who enjoy building useful things.</p><a class="btn" href="mailto:YOUR_EMAIL@example.com">SAY HELLO ↗</a></div><div><div style="font: .7rem 'DM Mono',monospace;letter-spacing:.13em">YASHVEER / DEVELOPER PORTFOLIO</div><p style="font-size:.8rem;opacity:.8">Curiosity first. Progress always.</p></div></div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 YASHVEER. ALL RIGHTS RESERVED.</span><span>DESIGNED & BUILT WITH HTML + CSS</span></div></footer>
+<script>
+document.querySelectorAll('.navlinks a').forEach(link=>link.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));
+</script>
+</body>
+</html>
